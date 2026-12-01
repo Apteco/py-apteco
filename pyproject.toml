@@ -22,7 +22,7 @@ pandas = ">=2.2"
 numpy = ">=1.26"
 
 [tool.poetry.group.dev.dependencies]
-pytest = "^8"
+pytest = ">=8,<10"
 isort = "^9"
 black = "^26"
 pytest-mock = "^3"
