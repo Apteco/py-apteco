@@ -2,6 +2,29 @@
   Change Log
 **************
 
+Version 0.9.0
+=============
+
+*2026-12-01*
+
+Changed (backwards-incompatible)
+--------------------------------
+
+* Python 3.11 or later is now required (Python 3.10 is no longer supported).
+
+Fixed
+-----
+
+* py-apteco can now be installed on Python 3.13 and later,
+  as the upper limit on the Python version has been removed.
+* Added support for pandas 3 (pandas 2.2 or later and numpy 1.26 or later are required).
+* The ``to_df()`` method on ``DataGrid`` now works with pandas 3,
+  and numeric and datetime columns get their proper types again
+  (with pandas 2 they were returned as ``object`` columns).
+* Error messages that mention a variable's type now show the type
+  (for example, ``DateTime``) rather than ``VariableType.DATETIME``.
+* Updated various other dependencies.
+
 Version 0.8.2
 =============
 

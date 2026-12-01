@@ -20,7 +20,7 @@ class DataGrid:
     def to_df(self):
         df = pd.DataFrame(self._data, columns=[v.description for v in self.columns])
         for i, v in enumerate(self.columns):
-            df.iloc[:, i] = self._convert_column(df.iloc[:, i], v.type)
+            df.isetitem(i, self._convert_column(df.iloc[:, i], v.type))
         return df
 
     @staticmethod

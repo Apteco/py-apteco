@@ -1,8 +1,11 @@
+from datetime import date
 from unittest.mock import MagicMock, Mock, call, patch
 
 import apteco_api as aa
+import pandas as pd
 import pytest
 
+from apteco.common import VariableType
 from apteco.datagrid import DataGrid
 
 
@@ -51,10 +54,7 @@ class TestDataGrid:
     @patch("pandas.DataFrame")
     def test_to_df(self, patch_pd_dataframe, fake_datagrid):
         fake_getitem = MagicMock(side_effect=["column1", "column2", "column3"])
-        fake_setitem = MagicMock()
-        fake_dataframe = Mock(
-            iloc=MagicMock(__getitem__=fake_getitem, __setitem__=fake_setitem)
-        )
+        fake_dataframe = Mock(iloc=MagicMock(__getitem__=fake_getitem))
         patch_pd_dataframe.return_value = fake_dataframe
         fake_datagrid._convert_column = Mock(
             side_effect=["converted_column1", "converted_column2", "converted_column3"]
@@ -77,14 +77,37 @@ class TestDataGrid:
             call((slice(None, None, None), 1)),
             call((slice(None, None, None), 2)),
         ]
-        setitem_calls = [
-            call((slice(None, None, None), 0), "converted_column1"),
-            call((slice(None, None, None), 1), "converted_column2"),
-            call((slice(None, None, None), 2), "converted_column3"),
+        isetitem_calls = [
+            call(0, "converted_column1"),
+            call(1, "converted_column2"),
+            call(2, "converted_column3"),
         ]
         fake_datagrid._convert_column.assert_has_calls(convert_column_calls)
         fake_getitem.assert_has_calls(getitem_calls)
-        fake_setitem.assert_has_calls(setitem_calls)
+        fake_dataframe.isetitem.assert_has_calls(isetitem_calls)
+
+    def test_to_df_converts_columns_to_their_types(self, fake_datagrid):
+        fake_datagrid.columns = [
+            Mock(description="Customer ID", type=VariableType.REFERENCE),
+            Mock(description="Spend", type=VariableType.NUMERIC),
+            Mock(description="Joined", type=VariableType.DATE),
+            Mock(description="Last Login", type=VariableType.DATETIME),
+        ]
+        fake_datagrid._data = [
+            ("0001", "12.5", "01-02-2020", "01-02-2020 10:11:12"),
+            ("0002", "3", "03-04-2021", "03-04-2021 13:14:15"),
+        ]
+
+        df = fake_datagrid.to_df()
+
+        assert df["Customer ID"].tolist() == ["0001", "0002"]
+        assert df["Spend"].tolist() == [12.5, 3.0]
+        assert pd.api.types.is_float_dtype(df["Spend"])
+        assert df["Joined"].tolist() == [date(2020, 2, 1), date(2021, 4, 3)]
+        assert df["Last Login"].tolist() == [
+            pd.Timestamp(2020, 2, 1, 10, 11, 12),
+            pd.Timestamp(2021, 4, 3, 13, 14, 15),
+        ]
 
     @patch("apteco.datagrid.DataGrid._check_columns")
     def test__check_inputs(self, patch__check_columns, fake_datagrid):

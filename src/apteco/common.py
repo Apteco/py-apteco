@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class VariableType(str, Enum):
+class VariableType(StrEnum):
     SELECTOR = "Selector"
     # COMBINED_CATEGORIES = "CombinedCategories"
     NUMERIC = "Numeric"

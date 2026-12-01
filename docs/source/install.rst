@@ -79,7 +79,7 @@ you can download it from the official Python website:
 https://www.python.org/downloads/
 
 If in doubt, choose the newest release of the latest version
-(at the time of writing, this is Python 3.9.1),
+(at the time of writing, this is Python 3.15.2),
 though be aware that this won't necessarily be at the top of the download list.
 Once you're on the page for that release,
 scroll to the bottom and choose the appropriate download under **Files**.
