@@ -31,11 +31,9 @@ with the following credentials as arguments:
 
 If you're working in the terminal, you'll be asked to enter your password,
 which won't be visible as you type it.
-If Python can't prevent your password from appearing like this,
-or if you're running an application,
-a pop-up password entry box will appear for you to use instead.
-This might appear in the background,
-so check your taskbar for a new window if nothing seems to be happening.
+If Python can't hide your password like this,
+it will warn you that your password may be displayed as you type it.
+In a Jupyter notebook, the notebook will ask for your password instead.
 
 If you don't want to enter your password every time,
 there is also a :func:`login_with_password` function which takes your password

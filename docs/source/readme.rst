@@ -35,10 +35,8 @@ you would use to log in to Apteco Orbit™:
     >>> my_session = login("https://my-site.com/OrbitAPI", "my_data_view", "my_system", "jdoe")
 
 You will be asked to enter your password in the terminal, which won't be echoed.
-If Python is unable to ask for your password in this way,
-it will provide a pop-up box instead.
-This might appear in the background,
-so check your taskbar for a new window if nothing seems to be happening.
+If Python is unable to hide your password in this way,
+it will warn you that your password may be displayed as you type it.
 
 If you don't want to enter your password every time,
 there's also a ``login_with_password`` function which takes your password
@@ -64,6 +62,7 @@ You can retrieve a table using its name:
 .. code-block:: python
 
     >>> bookings = my_session.tables["Bookings"]
+    >>> people = my_session.tables["People"]
 
 ``Table`` objects have properties for various metadata:
 

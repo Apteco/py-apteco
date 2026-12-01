@@ -69,8 +69,9 @@ Creating a session
 ------------------
 
 To create a session, call the :func:`login` function with the appropriate credentials.
-You will then be asked to enter your password in the terminal (which won't be echoed)
-or if this isn't possible, a pop-up box will appear for it.
+You will then be asked to enter your password in the terminal (which won't be echoed).
+If Python is unable to hide your password,
+it will warn you that your password may be displayed as you type it.
 To give your password directly instead, use the :func:`login_with_password` function
 which takes your password as an argument to the function call.
 
@@ -127,9 +128,9 @@ and can be called to log in to the Apteco API and return a :class:`Session` obje
     :param str user: username of API user
 
     You will be asked to enter your password in the terminal.
-    If you are not using a terminal,
-    or Python is not able to prevent your password from being echoed,
-    a pop-up box will be opened where you can enter your password instead.
+    If Python is not able to prevent your password from being echoed,
+    it will warn you that your password may be displayed as you type it.
+    In a Jupyter notebook, the notebook asks for your password instead.
 
 .. py:function:: login_with_password(base_url: str, data_view: str, system: str, user: str, password: str)
 
