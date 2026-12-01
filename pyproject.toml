@@ -31,7 +31,7 @@ sphinx_rtd_theme = "^3"
 pytest-cov = "^7"
 pytest-cases = "^3.9"
 twine = "^6"
-bump2version = "^1.0.1"
+bump-my-version = "^1.8"
 
 [[tool.poetry.source]]
 name = "test-pypi"

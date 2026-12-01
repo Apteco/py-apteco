@@ -1,0 +1,44 @@
+[tool.bumpversion]
+current_version = "0.8.2"
+parse = '(?P<major>\d+)\.(?P<minor>\d+)\.(?P<patch>\d+)(\-(?P<release>.+)\.(?P<build>\d+))?'
+serialize = [
+    "{major}.{minor}.{patch}-{release}.{build}",
+    "{major}.{minor}.{patch}",
+]
+commit = false
+tag = false
+
+[tool.bumpversion.parts.release]
+optional_value = "gamma"
+values = ["alpha", "beta", "gamma"]
+
+[tool.bumpversion.parts.build]
+first_value = "1"
+
+[[tool.bumpversion.files]]
+filename = "pyproject.toml"
+search = 'version = "{current_version}"'
+replace = 'version = "{new_version}"'
+
+[[tool.bumpversion.files]]
+filename = "docs/source/conf.py"
+search = "release = '{current_version}'"
+replace = "release = '{new_version}'"
+
+[[tool.bumpversion.files]]
+filename = "docs/source/index.rst"
+search = "package, v{current_version}."
+replace = "package, v{new_version}."
+
+[[tool.bumpversion.files]]
+filename = "docs/source/install.rst"
+
+[[tool.bumpversion.files]]
+filename = "src/apteco/__init__.py"
+search = '__version__ = "{current_version}"'
+replace = '__version__ = "{new_version}"'
+
+[[tool.bumpversion.files]]
+filename = "tests/test_apteco.py"
+search = 'assert __version__ == "{current_version}"'
+replace = 'assert __version__ == "{new_version}"'
