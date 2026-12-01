@@ -12,6 +12,13 @@ Changed (backwards-incompatible)
 
 * Python 3.11 or later is now required (Python 3.10 is no longer supported).
 
+Changed
+-------
+
+* Continuous integration has moved from Azure Pipelines to GitHub Actions.
+  Tests now run on Python 3.11 to 3.15,
+  and against the minimum supported versions of pandas and numpy.
+
 Fixed
 -----
 
