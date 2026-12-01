@@ -6,7 +6,7 @@
 Welcome to py-apteco's documentation!
 =====================================
 
-This is the documentation for the latest version of the ``apteco`` package, v0.8.2.
+This is the documentation for the latest version of the ``apteco`` package, v0.9.0-alpha.1.
 
 .. toctree::
    :maxdepth: 1
