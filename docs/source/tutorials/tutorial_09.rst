@@ -75,7 +75,7 @@ named after the entity it is counting.
 Since the data values represent a count, they are all integers::
 
     >>> df.info()
-    <class 'pandas.core.frame.DataFrame'>
+    <class 'pandas.DataFrame'>
     MultiIndex: 330 entries, ('Manual Worker', '<£10k', 'Female') to ('Retired', '£100k+', 'Unknown')
     Data columns (total 1 columns):
      #   Column  Non-Null Count  Dtype
@@ -184,7 +184,7 @@ in the outputted Dataframe::
                  '2021-07', '2021-08', '2021-09', '2021-10', '2021-11', '2021-12',
                  '2022-01', '2022-02', '2022-03', '2022-04', '2022-05', '2022-06',
                  '2022-07', '2022-08', '2022-09', '2022-10', '2022-11', '2022-12'],
-                dtype='period[M]', name='Travel Date (Month)', freq='M')
+                dtype='period[M]', name='Travel Date (Month)')
 
 As in FastStats, you can also use variables from 'related' tables,
 that is, ancestor or descendant tables (including the direct parent and children)::
@@ -251,16 +251,19 @@ so will be left as a plain :class:`Index`::
 
     >>> booking_year_cube = bookings.cube([booking_date.year])
     >>> booking_year_cube.to_df().index
-    PeriodIndex(['2016', '2017', '2018', '2019', '2020', '2021'], dtype='period[A-DEC]', name='Booking Date (Year)', freq='A-DEC')
+    PeriodIndex(['2016', '2017', '2018', '2019', '2020', '2021'],
+                dtype='period[Y-DEC]', name='Booking Date (Year)')
     >>> booking_year_cube.to_df(unclassified=True).index
-    Index(['Unclassified', '2016', '2017', '2018', '2019', '2020', '2021'], dtype='object', name='Booking Date (Year)')
+    Index(['Unclassified', '2016', '2017', '2018', '2019', '2020', '2021'],
+          dtype='str', name='Booking Date (Year)')
 
 To stop the index being automatically converted to a :class:`PeriodIndex`
 even when these extra values *aren't* included,
 set the ``convert_index`` argument to :const:`False`::
 
     >>> booking_year_cube.to_df(convert_index=False).index
-    Index(['2016', '2017', '2018', '2019', '2020', '2021'], dtype='object', name='Booking Date (Year)')
+    Index(['2016', '2017', '2018', '2019', '2020', '2021'], dtype='str',
+          name='Booking Date (Year)')
 
 Applying a selection
 ====================

@@ -407,7 +407,7 @@ Conversion to a pandas DataFrame:
      - ``'2019Q1'`` ``'2019Q2'`` ``'2019Q3'``
    * - ``year``
      - Year
-     - ``'A'``
+     - ``'Y'``
      - ``'2019'`` ``'2020'`` ``'2021'``
 
 Statistics

@@ -45,23 +45,25 @@ Where possible, the :meth:`to_df()` method will convert the raw data
 to the corresponding native data types::
 
     >>> df.info()
-    <class 'pandas.core.frame.DataFrame'>
+    <class 'pandas.DataFrame'>
     RangeIndex: 1000 entries, 0 to 999
     Data columns (total 5 columns):
      #   Column             Non-Null Count  Dtype
     ---  ------             --------------  -----
-     0   Policy Number      1000 non-null   object
+     0   Policy Number      1000 non-null   str
      1   Policy Date        1000 non-null   object
      2   Premium            1000 non-null   float64
-     3   Cover              1000 non-null   object
+     3   Cover              1000 non-null   str
      4   Days Until Travel  1000 non-null   int64
-    dtypes: float64(1), int64(1), object(3)
+    dtypes: float64(1), int64(1), object(1), str(2)
     memory usage: 39.2+ KB
 
-Pandas doesn't currently have a column type for strings or dates
+Text columns use the Pandas ``str`` column type
+(with Pandas 2 they show as ``object`` instead).
+Pandas doesn't have a column type for dates
 (though it does have a date\ *time* column type),
 so these are stored as ordinary Python objects.
-However if we select an individual string or date from the DataFrame
+If we select an individual string or date from the DataFrame
 we can see that it's a native :class:`str` or :class:`datetime.date`::
 
     >>> df.loc[2, "Cover"]
