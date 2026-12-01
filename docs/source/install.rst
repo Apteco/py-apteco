@@ -7,7 +7,7 @@ to be able to start using the py-apteco package.
 There are three things you need in total:
 
 1. Access to the Apteco API (Orbit API)
-2. A suitable version of Python (3.6+)
+2. A suitable version of Python (3.11+)
 3. The py-apteco package
 
 You may skip any steps where you already meet the requirements.
@@ -54,14 +54,13 @@ If Python isn't installed, you may see a message like this:
 
 .. image:: _static/python_command_line_not_installed.png
 
-or it may open the the download page for the Python app in the Microsoft Store
-(see `below <microsoft_store_install_>`_
-for more information about installing from there).
+or it may open the Microsoft Store instead
+(see `Installing Python <install_python_>`_ below).
 
 Which version do I need?
 ------------------------
 
-py-apteco supports Python versions 3.6+
+py-apteco supports Python versions 3.11+
 so if Python is already installed but the version you have is earlier than this
 you'll need a later version as well.
 
@@ -71,39 +70,38 @@ you'll need a later version as well.
     you just need to make sure you're using the right one
     for the task at hand.
 
-Downloading from python.org
----------------------------
+.. _install_python:
+
+Installing Python
+-----------------
 
 If you don't have a suitable version of Python installed,
-you can download it from the official Python website:
-https://www.python.org/downloads/
+the recommended way to get it on Windows is the **Python install manager**.
+You can install this from either of these places (it's the same app from both):
 
-If in doubt, choose the newest release of the latest version
-(at the time of writing, this is Python 3.15.2),
-though be aware that this won't necessarily be at the top of the download list.
-Once you're on the page for that release,
-scroll to the bottom and choose the appropriate download under **Files**.
-If you're a Windows user and aren't sure which download option to take,
-the **Windows installer** is probably best, highlighted here:
+* the Microsoft Store, by searching for *Python install manager*
+* the official Python website: https://www.python.org/downloads/
 
-.. image:: _static/python_download_files.png
+Once it's installed, open a new command line
+and use the ``py install`` command to install Python.
+If in doubt, choose the latest version
+(at the time of writing, this is Python 3.15):
 
-If you don't know whether you need the **32-bit** or **64-bit** version,
-go to **Settings** → **System** → **About** on your computer
-and check **System type** under **Device specifications**:
+.. code-block:: console
 
-.. image:: _static/check_system_type.png
+    py install 3.15
 
-.. _microsoft_store_install:
+You can then start Python by typing ``python`` on the command line.
 
-Installing from the Microsoft Store
------------------------------------
-
-Python versions 3.7+ are available as apps in the Microsoft Store.
-Installing Python from here will install it just for your user
-and doesn't require administrator privileges,
-so this a good option if you don't normally have the necessary permissions
+The install manager installs Python just for your user,
+and installing it from the Microsoft Store doesn't require administrator privileges,
+so this is a good option if you don't normally have the necessary permissions
 to install programmes.
+
+.. note::
+    The Python website still offers the older **Windows installer** for each release,
+    but it is deprecated and won't be produced for Python 3.16 or later,
+    so we recommend using the install manager instead.
 
 py-apteco
 =========
